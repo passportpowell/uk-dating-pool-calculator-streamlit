@@ -427,7 +427,7 @@
       "file": "sources/hse-2024.xlsx",
       "url": "https://digital.nhs.uk/data-and-information/publications/statistical/health-survey-for-england/2024/health-survey-for-england-2024-data-tables",
       "reference": "2024",
-      "geography": "England, ages 16+",
+      "geography": "England private-household adults aged 16+; valid measurements only",
       "tables": "Tables 1 and 3; 2024 column AE",
       "sha256": "856b7bb4a92d1a6942f474f95572c4f5d200a533a02eff3be9e5856342310d36"
     },

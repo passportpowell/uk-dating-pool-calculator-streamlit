@@ -1,18 +1,16 @@
 import SiteShell from "@/components/SiteShell";
-import { sourceLibrary, childrenStatus } from "@/lib/calculator";
+import {
+  sourceLibrary,
+  childrenStatus,
+  householdChildrenExplanation,
+} from "@/lib/calculator";
 export default function Sources() {
   return (
-    <SiteShell>
+    <SiteShell activePage="/sources">
       <div className="intro">
-        <span className="eyebrow">Traceable inputs</span>
-        <h1>
-          Sources behind
-          <br />
-          <em>the estimate.</em>
-        </h1>
+        <h1>Data sources</h1>
         <p>
-          Every active input has an original publication or table. Check its
-          date, coverage and the way it is used before interpreting a result.
+          Check what each dataset covers and download the retained source tables.
         </p>
       </div>
       <div className="source-grid">
@@ -62,10 +60,11 @@ export default function Sources() {
       </div>
       <section className="panel" style={{ marginTop: 24 }}>
         <h2>Children and co-parents</h2>
+        <p>{householdChildrenExplanation}</p>
         <p>{childrenStatus.explanation}</p>
         <p>
-          Household measures do not establish whether an adult has grown-up
-          children or children living elsewhere. The number of different
+          This filter does not establish all children ever had, adult
+          children, or children who never stay. The number of different
           co-parents is not included.
         </p>
       </section>

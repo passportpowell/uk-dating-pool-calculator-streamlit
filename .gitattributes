@@ -1,0 +1,3 @@
+# Byte-pinned evidence: never convert line endings, so SHA-256 fingerprints
+# match after Windows and Linux checkouts.
+public/evidence/** -text
