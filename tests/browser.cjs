@@ -194,7 +194,8 @@ const DEFAULTS = {
     assert.equal(await page.locator(".baseline-mark").count(), 5);
     assert.match(await page.locator(".band-readout").innerText(), /Baseline/);
     assert.equal(await page.locator(".population-scale").count(), 2);
-    await page.goto(at("/#c=" + share({ min: 18, max: 90, relationship: "any" })));
+    await page.getByRole("spinbutton", { name: "Maximum age" }).fill("90");
+    await page.getByRole("spinbutton", { name: "Minimum age" }).fill("18");
     await page.getByText("90+", { exact: true }).waitFor();
     assert.equal(await page.locator(".population-scale").count(), 1);
     await page.getByRole("button", { name: "Explore ages 18–32" }).click();

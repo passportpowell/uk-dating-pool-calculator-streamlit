@@ -1,27 +1,47 @@
 # Current Handoff
-- Updated: Codex, 2026-10-13. Root: N:/Otis Projects/UK dating statistic calculator.
-- Branch: main. Pre-remediation HEAD:954e2dd. Origin documentation/license commits through ec4de5d must be preserved.
-- Status: audit remediation verified and pushed as389f281; final publication record follows in Git history.
-- Routing: JEV inline (0.94 execution,0.42 worker); override independent UI/evidence delegation, lead engine/integration. Same-family read-only review used; no other-family CLI found.
-- Checkpoint: refs/agent-checkpoints/audit-remediation-20261013. Original engine: docs/archive/pre-audit-20261013.
+
+<!-- Workspace ID is index-tree/worktree-tree, excluding this file, docs/ACTIVE.md and SHARED_NOTES.md.
+PowerShell from the checkout root: copy the index reported by git rev-parse --path-format=absolute --git-path index
+to a unique temporary file and set GIT_INDEX_FILE to it. Use git update-index --force-remove -- docs/HANDOFF.md
+docs/ACTIVE.md SHARED_NOTES.md, then git write-tree for the index ID. Run git -c core.autocrlf=false add -A
+-- . ':(exclude)docs/HANDOFF.md' ':(exclude)docs/ACTIVE.md' ':(exclude)SHARED_NOTES.md' then git write-tree
+for the worktree ID. Restore GIT_INDEX_FILE and remove the temporary index. Run these commands on the copy only. -->
+- Project: UK Dating Pool Calculator
+- Updated by: Codex GPT-6.2 Sol, high effort
+- Updated at: 2026-11-30T20:57:39Z
+- Root: repository root
+- Branch: calculator-redesign
+- Previous published HEAD: e5a8a358f57edc583cb4eaa16e2b1d05778cdf0a
+- Tree: the handoff commit adds the continuity notes and updates the age-chart browser test.
+- Workspace ID: 374b17930fc0c58c5cf7c538a3f22230e36a4f77/374b17930fc0c58c5cf7c538a3f22230e36a4f77
+- Status: READY for review of the redesign and ADR-003 model decisions. GitHub verification of the handoff commit is pending.
+- Routing: deterministic handoff and push follow-up, handled inline.
+- Capabilities: bundle handover template and project Wayfinder checklist.
+- Usage: not measured.
+
+## Objective
+
+Release a reproducible calculator with the redesign and source-backed 2025 model updates.
 
 ## Done
-- Reconciled both audits and earlier adversarial report; spec docs/AUDIT-REMEDIATION.md.
-- Restored pinned, fingerprinted evidence. Calculate within local sex/single-age strata; 90+ once; headline/funnel and regional totals reconcile.
-- Removed unsupported confidence/correlation, inferred degree splits and medical/reference claims; explicit errors for suppressed/missing cells.
-- Added labelled Ipsos under-18 living-child age proxy; children elsewhere/adult children/co-parent counts remain explicitly unaccounted for.
-- Separate calculator/explorer/sources/methodology; visible controls, editable height units, complete sharing, comparisons/export, exact relaxation patches.
-- Next16.4.0; zero npm audit vulnerabilities locally; replaced vulnerable lint dependency chain. CI configured.
-- 36 tests, seven hashes, types/lint/build passed locally. Browser scenario/units/pages/mobile checks passed. Review issues fixed: export rows and230cm bound.
+
+- Published the redesign and evidence updates on [calculator-redesign](https://github.com/passportpowell/uk-dating-pool-calculator-streamlit/tree/calculator-redesign).
+- Recorded model decisions and remaining limitations in [ADR-003](DECISIONS.md#adr-003-evidence-bounded-income-smoothed-regional-relationships-household-children-2026-11-30).
+- Changed the all-adult chart check to enter ages 18 and 90 through the controls. Dedicated tests still cover shared links.
+
+## Verification
+
+- Passed locally on the release worktree: production build, typecheck, lint, 57 unit tests, evidence regeneration, 11 source fingerprints and Chromium.
+- Passed locally after the test update: Playwright Chromium browser suite.
+- Failed in GitHub Actions at e5a8a35: the browser test timed out waiting for the 90+ label after fragment navigation. [Run 46509500374](https://github.com/passportpowell/uk-dating-pool-calculator-streamlit/actions/runs/46509500374)
+- Pending: GitHub verification of the handoff commit.
 
 ## Next
-- Publication used a temporary local clone because NAS Git operations stalled. Remote history through ec4de5d was preserved; canonical NAS Git metadata still needs reconciliation before another commit.
-- Confirm Vercel dashboard root is repository root. Git push does not establish production success. No cloud/tailnet settings changed.
+
+1. Check the latest Verify calculator run on calculator-redesign. Review the browser log if it fails.
+2. Review the redesign and ADR-003 decisions before integrating the branch into main.
+3. Track the remaining model limitations and release work in [ACTIVE.md](ACTIVE.md).
 
 ## Pointers
-- Engine: src/lib/calculator.ts. Evidence: public/evidence. Checks: package.json scripts.
-- Browser: PREVIEW_URL=<preview> PLAYWRIGHT_MODULE=<installed playwright> node tests/browser.cjs.
-- Disposable verification mirror: C:/Users/passp/AppData/Local/Temp/dating-verify-20261013-Codex.
-- Preview: http://127.0.0.1:18741 . Local remote link: https://desktop-smsroim.tail0be63c.ts.net/ . Serve command: tailscale serve https / http://127.0.0.1:<port> .
-- Dispositions: docs/audit/remediation-Codex-20261013.md.
-- Existing .env remains ignored/untouched; original archive intact. Restore neither the blanket marriage multiplier nor fake confidence ranges.
+
+- [Plan](PLAN.md), [audit remediation](AUDIT-REMEDIATION.md), [decisions](DECISIONS.md), [session log](../SHARED_NOTES.md).
