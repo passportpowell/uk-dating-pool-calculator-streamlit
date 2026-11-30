@@ -1,10 +1,23 @@
 {
-  "checked": "2026-10-13",
-  "description": "Pinned official evidence recovered from V3. Source dates are preserved; these are not live population estimates.",
+  "checked": "2026-11-30",
+  "description": "Pinned published evidence. Source dates are preserved; these are not live population estimates. scripts/data/build_evidence.py --check re-reads every extracted cell from these files.",
   "sources": [
     {
       "id": "population",
       "title": "Population by single year of age and sex",
+      "publisher": "ONS",
+      "reference": "Mid-2025",
+      "released": "2026-10-01",
+      "geography": "United Kingdom, countries and English regions",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/populationestimatesforukenglandandwalesscotlandandnorthernireland/mid2025",
+      "file": "sources/mye25tablesuk.xlsx",
+      "sha256": "8ae244e3341257ecccaee55f4973fe12f46afe6656ead6c1a9ed3f4f8585e40f",
+      "tables": "MYE2 - Persons / Males / Females",
+      "note": "Pinned mid-2025 edition. Single ages 0–89 and the complete 90+ group. Extracted by scripts/data/build_evidence.py into population-mid2025.json."
+    },
+    {
+      "id": "populationPrior",
+      "title": "Population by single year of age and sex (prior edition)",
       "publisher": "ONS",
       "reference": "Mid-2024",
       "released": "2025-09-26",
@@ -13,7 +26,7 @@
       "file": "sources/mye24tablesuk.xlsx",
       "sha256": "f78d50e8d77fe5ed9d04667d6875aefcf62b56380af7aceb2e90dce067981526",
       "tables": "MYE2 - Persons / Males / Females",
-      "note": "Pinned mid-2024 edition. Single ages 0–89 and the complete 90+ group. Later revisions are not automatically applied."
+      "note": "Original mid-2024 edition, retained for comparison. Superseded by the mid-2025 release; ONS has since revised mid-2024."
     },
     {
       "id": "relationships",
@@ -34,7 +47,7 @@
       "file": "sources/hse-2024.xlsx",
       "url": "https://digital.nhs.uk/data-and-information/publications/statistical/health-survey-for-england/2024/health-survey-for-england-2024-data-tables",
       "reference": "2024",
-      "geography": "England, ages 16+",
+      "geography": "England private-household adults aged 16+; valid measurements only",
       "tables": "Tables 1 and 3; 2024 column AE",
       "sha256": "856b7bb4a92d1a6942f474f95572c4f5d200a533a02eff3be9e5856342310d36"
     },
@@ -74,10 +87,52 @@
       "title": "Ipsos Royal Foundation Annual Perceptions 2025: children and parental responsibility",
       "url": "https://www.ipsos.com/sites/default/files/ct/news/documents/2026-01/j25-023254-tabs-draft-IntUse-gp-wtd-v9.tab_.pdf#page=172",
       "reference": "2025",
-      "geography": "UK adults16+; age-group proxy for each sex",
+      "geography": "UK adults aged 16+; age-group proxy for each sex",
       "tables": "QD6 Table636 page172",
       "file": "children-ipsos-2025.json",
       "sha256": "7b2b64e5818b4f7fa557e0eedeebde58181f3a1eb8dae6e131a570746086203d"
+    },
+    {
+      "id": "relationshipShape",
+      "title": "Census 2021: living arrangements by single year of age and sex",
+      "publisher": "ONS",
+      "reference": "2021",
+      "released": "2023",
+      "geography": "England and Wales; household residents",
+      "url": "https://www.ons.gov.uk/datasets/create",
+      "apiURL": "https://api.beta.ons.gov.uk/v1/population-types/UR_HH/census-observations?area-type=ctry,E92000001,W92000004&dimensions=living_arrangements_5a,sex,resident_age_101a",
+      "file": "sources/census-living-single-year.json",
+      "tables": "UR_HH ctry × living_arrangements_5a × sex × resident_age_101a; 2,020 observations",
+      "note": "Supplies the single-year age shape only; LFS 2025 bands set the level.",
+      "sha256": "1386242c633503816c0371251d96185c24a2327fcc9a19f5b4af7616488b0d89"
+    },
+    {
+      "id": "relationshipRegional",
+      "title": "Census 2021: living arrangements by region, age band and sex",
+      "publisher": "ONS",
+      "reference": "2021",
+      "released": "2023",
+      "geography": "English regions and Wales; household residents",
+      "url": "https://www.ons.gov.uk/datasets/create",
+      "apiURL": "https://api.beta.ons.gov.uk/v1/population-types/UR_HH/census-observations?area-type=rgn&dimensions=living_arrangements_5a,sex,resident_age_8d",
+      "file": "sources/census-living-regional.json",
+      "tables": "UR_HH rgn × living_arrangements_5a × sex × resident_age_8d; 800 observations",
+      "note": "Regional offsets are rebenchmarked so England and Wales still match LFS 2025 at every age.",
+      "sha256": "a8a7a53707fd69e1185f01466e53e72ab290e94826742d97e7dcb8f6d8dbe054"
+    },
+    {
+      "id": "householdChildren",
+      "title": "Census 2021: dependent children in household by living arrangement, age, sex and region",
+      "publisher": "ONS",
+      "reference": "2021",
+      "released": "2023",
+      "geography": "English regions and Wales; household residents",
+      "url": "https://www.ons.gov.uk/datasets/create",
+      "apiURL": "https://api.beta.ons.gov.uk/v1/population-types/UR_HH/census-observations?area-type=rgn&dimensions=living_arrangements_5a,hh_dependent_children_3a,sex,resident_age_17a",
+      "file": "sources/census-children-living.json",
+      "tables": "UR_HH rgn × living_arrangements_5a × hh_dependent_children_3a × sex × resident_age_17a; 5,100 observations",
+      "note": "Dependent children are aged 0–15, or 16–18 in full-time education and living with a parent. For ages 18–24 the dependent child may be the person themselves or a sibling.",
+      "sha256": "f53a14d095fa6fd621dca7b0519c8ee7913e53a7c07197a28f8bd439b0cf5a9d"
     }
   ]
 }

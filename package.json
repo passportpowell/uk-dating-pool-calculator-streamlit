@@ -9,10 +9,13 @@
     "lint": "eslint src scripts tests eslint.config.mjs",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test src/lib/calculator.test.ts",
-    "verify:evidence": "node scripts/data/verify-evidence.mjs"
+    "verify:evidence": "node scripts/data/verify-evidence.mjs",
+    "check:evidence": "python scripts/data/build_evidence.py --check",
+    "build:evidence": "python scripts/data/build_evidence.py",
+    "test:browser": "node tests/browser.cjs"
   },
   "dependencies": {
-    "next": "16.4.0",
+    "next": "16.4.6",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
@@ -25,6 +28,7 @@
     "eslint": "^9",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react-hooks": "^7.1.1",
+    "playwright": "1.65.1",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^5",

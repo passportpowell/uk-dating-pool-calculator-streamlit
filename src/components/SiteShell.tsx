@@ -1,31 +1,51 @@
 import Link from "next/link";
-export default function SiteShell({ children }: { children: React.ReactNode }) {
+import ThemeToggle from "./ThemeToggle";
+// Optional private preview link. Set only in a local .env file; no hostname is
+// committed, so production builds without the variable never contain one.
+const privatePreviewUrl = process.env.NEXT_PUBLIC_PRIVATE_PREVIEW_URL;
+const pages = [
+  ["/", "Calculator"],
+  ["/explorer", "Data explorer"],
+  ["/sources", "Sources"],
+  ["/methodology", "How it works"],
+] as const;
+
+export default function SiteShell({
+  children,
+  activePage,
+}: {
+  children: React.ReactNode;
+  activePage: (typeof pages)[number][0];
+}) {
   return (
     <>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
       <header className="site-header">
-        <Link className="brand" href="/">
-          ◒ <span>THE DATING POOL</span>
-        </Link>
-        <nav aria-label="Main">
-          <Link href="/">Calculator</Link>
-          <Link href="/explorer">Data explorer</Link>
-          <Link href="/sources">Sources</Link>
-          <Link href="/methodology">How it works</Link>
-        </nav>
+        <div className="header-inner">
+          <Link className="brand" href="/">The Dating Pool</Link>
+          <nav aria-label="Main">
+            {pages.map(([href, label]) => (
+              <Link key={href} href={href} aria-current={href === activePage ? "page" : undefined}>
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <ThemeToggle />
+        </div>
       </header>
       <main id="main">{children}</main>
       <footer>
-        <span>Published inputs. Estimated overlap.</span>
-        <a
-          href="https://desktop-smsroim.tail0be63c.ts.net/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Local Tailscale access ↗
-        </a>
+        <span className="build-stamp">
+          Build {process.env.NEXT_PUBLIC_BUILD_COMMIT ?? "unknown"} · Evidence{" "}
+          {process.env.NEXT_PUBLIC_EVIDENCE_VERSION ?? "unknown"}
+        </span>
+        {privatePreviewUrl && (
+          <a href={privatePreviewUrl} target="_blank" rel="noopener noreferrer">
+            Private preview — Tailscale required ↗
+          </a>
+        )}
         <a
           href="https://www.passportpowell.com/card"
           target="_blank"
