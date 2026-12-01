@@ -1,5 +1,8 @@
 # UK Dating Pool Calculator
 
+
+**Portfolio:** [otispowell.co.uk/work](https://otispowell.co.uk/work) · **Live demo:** [dating-pool-pi.vercel.app](https://dating-pool-pi.vercel.app/)
+
 Estimate the number and share of selected-sex adults meeting requirements. Next.js/TypeScript app with separate calculator, explorer, sources and methodology pages.
 
 ## Run and verify
